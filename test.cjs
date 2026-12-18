@@ -86,3 +86,19 @@ for(const item of [...OLL,...PLL]){
   assert.equal(notation(follow),'')
 }
 console.log('Keyboard bindings and live solutions passed')
+for(const {alg} of [...OLL,...PLL]){
+  for(const trigger of ['R','F','D','L','B','M','E','S','u','r']){
+    const hint=createHint(alg)
+    const setup=parse("x y' z2 U U2")
+    setup.forEach(hint.move)
+    const before=hint.text()
+    assert.equal(state([...setup,...parse(before)]),state(parse(alg)))
+    const turn=parse(trigger)
+    for(const move of [...turn,...inverse(turn),...parse("U y'")]){
+      hint.move(move)
+      assert.equal(hint.text(),before)
+    }
+    assert.equal(createHint(alg).text(),alg)
+  }
+}
+console.log('Setup-only hints passed for all OLL and PLL cases')

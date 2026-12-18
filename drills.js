@@ -88,3 +88,22 @@ function solution(alg){
 function notation(stack){
   return stack.slice().reverse().map(([f,n])=>f+['','','2',"'"][n]).join(' ')
 }
+
+// Once execution starts, keep the last setup hint even if the user undoes
+// the move or hides the hint. A new attempt creates a fresh hint.
+function createHint(alg){
+  const stack=solution(alg)
+  let frozen=false
+  return {
+    move(turn){
+      if(frozen)return
+      const [first,last,face]=turn
+      if(first===1 && (last===3 || (last===1 && face==='U'))){
+        prependUndo(stack,turn)
+      }else{
+        frozen=true
+      }
+    },
+    text:()=>notation(stack)
+  }
+}
