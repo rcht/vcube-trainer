@@ -4,10 +4,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VCube Trainer</title>
 <link rel="stylesheet" href="style.css">
-<div id="cube"></div>
+<header>
+  <strong><svg width="26" height="28" viewBox="0 0 26 28" fill="#4265ee"><path d="M13 0 25 6 13 12 1 6ZM0 8l12 6v14L0 21ZM26 8l-12 6v14l12-7Z"/></svg>VCube</strong>
+  <nav>
+    <button data-mode="OLL">OLL</button><button data-mode="PLL">PLL</button>
+    <button data-mode="Cross">Cross + 1</button><button data-mode="F2L">F2L · 1 pair</button>
+  </nav>
+  <button id="help">⌨ &nbsp; Controls</button>
+</header>
+<main>
+  <aside><div id="summary"></div><div id="history"></div></aside>
+  <section>
+    <div id="label"></div>
+    <output id="time">0.00</output>
+    <div id="cube"></div>
+    <div id="algorithm"></div>
+    <div class="actions">
+      <button id="hint">Show algorithm</button>
+      <select id="color" aria-label="Cross color" hidden><option>White cross</option><option>Yellow cross</option></select>
+      <button id="retry">↻ &nbsp; Retry</button>
+      <button id="next">Next &nbsp; →</button>
+    </div>
+    <small id="status"></small>
+  </section>
+</main>
+<dialog>
+  <form method="dialog"><button>Close</button></form>
+  <h2>csTimer controls</h2>
+  <p>Turn a face to start. Rotations are free before the first turn. The timer stops automatically.</p>
+  <div id="keys"></div>
+  <p>Arrow keys rotate the view. Space loads the next case. Esc retries the same setup.</p>
+  <a href="https://github.com/rcht/vcube-trainer/tree/codex/trainer">Source · GPLv3</a> · Cube by <a href="https://github.com/cs0x7f/cstimer">csTimer</a>
+</dialog>
 <script src="vendor/jquery-1.8.0.js"></script>
 <script src="vendor/threemin.js"></script>
 <script src="vendor/twisty.js"></script>
 <script src="vendor/twistynnn.js"></script>
 <script src="cube.js"></script>
+<script src="cases.js"></script>
+<script src="drills.js"></script>
+<script src="pictures.js"></script>
+<script src="app.js"></script>
 </html>

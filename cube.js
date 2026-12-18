@@ -14,5 +14,3 @@ function setup(moves = [], yellowCross = false) {
   scene.applyMoves(moves)
 }
 window.onresize = () => scene.resize()
-setup()
-window.onkeydown = e => scene.keydown(e)

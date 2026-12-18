@@ -1,2 +1,28 @@
-#cube {width:min(90vw,60vh);aspect-ratio:1;margin:auto}
-.touchcube {display:none}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fc;color:#19223a;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,nav,strong,.actions,section{display:flex;align-items:center}
+header{height:72px;padding:0 3%;justify-content:space-between;background:white;border-bottom:1px solid #e3e6ef}
+strong{font-size:21px;letter-spacing:-1px;gap:9px}
+button,select{font:inherit;font-weight:500;border:1px solid #dde1eb;background:white;color:inherit;border-radius:9px;padding:11px 16px;cursor:pointer}
+button:hover,select:hover{background:#edf1fe}
+nav{background:#f1f3f8;padding:4px;border-radius:11px}
+nav button,#help{border:none;background:none;color:#616b81;padding:9px 18px}
+nav .active{background:white;color:#345ce0;box-shadow:0 1px 4px #17244420}
+main{display:grid;grid-template-columns:310px 1fr;height:calc(100dvh - 72px)}
+aside{background:white;border-right:1px solid #e3e6ef;overflow:auto}
+section{flex-direction:column;justify-content:center;padding:16px;text-align:center}
+#label{font-size:16px;font-weight:600;color:#4664d9}
+output{font-size:clamp(52px,10vh,108px);letter-spacing:-.055em;font-weight:500}
+.done{color:#14855e}
+#cube{width:min(52vh,55vw,620px);aspect-ratio:1}
+.touchcube{display:none}
+#algorithm{height:54px;font-size:clamp(15px,1.65vw,23px);font-weight:500;max-width:740px;display:grid;align-items:center}
+.actions{gap:10px;margin:12px 0 18px}
+#next{background:#4265ee;color:white;border-color:transparent}
+#next:hover{background:#3051d9}
+small{font-size:13px;color:#717b91;min-height:18px}
+dialog{border:none;border-radius:18px;padding:28px;width:min(480px,95vw);color:inherit;line-height:1.6}
+dialog::backdrop{background:#18244550}
+form{float:right}
+#keys{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+kbd{display:inline-block;width:28px;text-align:center;background:#eef1fa;border-radius:5px;margin:0 8px}
