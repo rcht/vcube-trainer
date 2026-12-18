@@ -3,7 +3,7 @@ const dialog=document.querySelector('dialog')
 const modes={OLL,PLL,Cross:null,F2L:null}
 let mode='OLL', item, moves, started, done, reveal=false, loading=false
 let records={}
-try { records=JSON.parse(localStorage.getItem('vcube-v1'))||{} } catch {}
+try { records=JSON.parse(localStorage.getItem('vcube-times-v1'))||{} } catch {}
 const session=()=>mode+(mode==='Cross'?el('color').selectedIndex:'')
 const historyFor=(name='')=>records[session()+name]??=[]
 const format=ms=>(ms/1000).toFixed(2)
@@ -29,7 +29,7 @@ scene.addMoveListener((move,phase,ts)=>{
   el('time').className='done'
   historyFor(item?.name).push(ms)
   el('status').textContent='Solved · Space for next'
-  try{localStorage.setItem('vcube-v1',JSON.stringify(records))}
+  try{localStorage.setItem('vcube-times-v1',JSON.stringify(records))}
   catch{el('status').textContent+=' · History saved in memory only'}
   renderHistory()
 })
@@ -77,5 +77,66 @@ window.onkeydown=e=>{
   else if(e.key==='Escape')loadCase(item,true)
   else if(!done)scene.keydown(e)
 }
-function renderHistory(){}
+
+function diagram(name){
+  const s=pictures[mode][name]
+  const colors={U:'#ffda35',F:'#26b976',R:'#ff8a2c',L:'#ee4958',B:'#4678ee'}
+  const rect=(i,x,y,w=9,h=9)=>{
+    const fill=mode==='OLL'&&s[i]!=='U'?'#cbd1dc':colors[s[i]]
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="${fill}"/>`
+  }
+  let drawing=''
+  for(let i=0;i<3;i++){
+    const p=6+i*10
+    for(let j=0;j<3;j++)drawing+=rect(i*3+j,6+j*10,p)
+    drawing+=rect(47-i,p,0,9,4)+rect(18+i,p,37,9,4)
+    drawing+=rect(38-i,0,p,4,9)+rect(9+i,37,p,4,9)
+  }
+  return '<svg width="47" viewBox="0 0 41 41" aria-hidden="true">'+drawing+'</svg>'
+}
+function average(times,n,trim=false){
+  if(times.length<n)return '—'
+  const sorted=times.slice(-n).sort((a,b)=>a-b)
+  const sample=trim?sorted.slice(1,-1):sorted
+  return format(sample.reduce((a,b)=>a+b,0)/sample.length)
+}
+function renderHistory(){
+  const panel=el('history')
+  panel.replaceChildren()
+  panel.className=item?'grid':''
+  if(item){
+    el('summary').innerHTML='<b>'+mode+' cases</b><small>Last 10 avg</small>'
+    for(const c of modes[mode]){
+      const times=historyFor(c.name)
+      const button=document.createElement('button')
+      button.title=mode+' '+c.name+' · '+times.length+' solves'
+      button.className=c===item?'chosen':''
+      button.innerHTML=diagram(c.name)+'<b>'+c.name+'</b><small>'+average(times,10)+'</small>'
+      button.onclick=()=>{loadCase(c);if(innerWidth<=600)window.scrollTo(0,0)}
+      panel.append(button)
+    }
+    const active=panel.querySelector('.chosen')
+    const aside=panel.parentElement
+    if(innerWidth>600){
+      const y=active.offsetTop
+      if(y<aside.scrollTop||y+active.offsetHeight>aside.scrollTop+aside.clientHeight-60)
+        aside.scrollTop=Math.max(0,y-aside.clientHeight/2+80)
+    }
+    return
+  }
+  const times=historyFor()
+  el('summary').innerHTML='<b>Solves</b><small>'+times.length+' attempts</small>'
+  const table=document.createElement('table')
+  table.innerHTML='<thead><tr><th>#</th><th>Time</th><th>ao5</th><th>ao12</th></tr></thead>'
+  const body=table.createTBody()
+  times.forEach((ms,i)=>{
+    const recent=times.slice(Math.max(0,i-11),i+1)
+    const row=body.insertRow(0)
+    for(const value of [i+1,format(ms),average(recent,5,true),average(recent,12,true)])
+      row.insertCell().textContent=value
+  })
+  panel.append(table)
+  if(!times.length)panel.insertAdjacentHTML('beforeend','<p>Completed solves will appear here.</p>')
+  panel.parentElement.scrollTop=0
+}
 document.querySelector('[data-mode]').click()
