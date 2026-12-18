@@ -14,3 +14,13 @@ function setup(moves = [], yellowCross = false) {
 }
 window.onresize = () => scene.resize()
 const requestAnimFrame = callback => requestAnimationFrame(callback)
+
+// csTimer expects legacy keyCode values. Use the physical keyboard position
+// first so punctuation and non-US layouts work across browser engines.
+function cubeKey(e){
+  const punctuation={Semicolon:186,Comma:188,Period:190,Slash:191}
+  if(/^Key[A-Z]$|^Digit[0-9]$/.test(e.code))return e.code.at(-1).charCodeAt(0)
+  if(Object.hasOwn(punctuation,e.code))return punctuation[e.code]
+  if(/^[a-z0-9]$/i.test(e.key))return e.key.toUpperCase().charCodeAt(0)
+  return {';':186,',':188,'.':190,'/':191}[e.key]||e.keyCode
+}

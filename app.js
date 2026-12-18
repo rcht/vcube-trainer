@@ -2,9 +2,10 @@ const el=id=>document.getElementById(id)
 const dialog=document.querySelector('dialog')
 const modes={OLL,PLL,Cross:null,F2L:null}
 let mode='OLL', item, moves, started, done, reveal=false, loading=false
+let yellowCross=false
 let records={}
 try { records=JSON.parse(localStorage.getItem('vcube-times-v1'))||{} } catch {}
-const session=()=>mode+(mode==='Cross'?el('color').selectedIndex:'')
+const session=()=>mode+(mode==='Cross'?Number(yellowCross):'')
 const historyFor=(name='')=>records[session()+name]??=[]
 const format=ms=>(ms/1000).toFixed(2)
 
@@ -46,7 +47,7 @@ function loadCase(selected,retry=false){
   if(!retry)item=selected||(modes[mode]?pick(modes[mode].filter(c=>c!==item)):null)
   do {
     if(!retry)moves=scramble(mode,item)
-    setup(moves,mode==='Cross'&&el('color').selectedIndex===1)
+    setup(moves,mode==='Cross'&&Number(yellowCross)===1)
   }while(!retry&&complete(scene.getTwisty().getFacelet(),mode))
   loading=false
   el('time').textContent='0.00'
@@ -63,20 +64,29 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
 })
 el('next').onclick=()=>loadCase()
 el('retry').onclick=()=>loadCase(item,true)
-el('color').onchange=()=>{el('color').blur();loadCase()}
+el('color').onclick=()=>{
+  yellowCross=!yellowCross
+  el('color').textContent=yellowCross?'Yellow cross ⇄':'White cross ⇄'
+  loadCase()
+}
 el('hint').onclick=()=>{reveal=!reveal;showHint()}
 el('help').onclick=()=>dialog.showModal()
 el('keys').innerHTML=['R I K','U J F','F H G','L D E','D S L','B W O','x T N','y ; A','z P Q','M 5 X','r U M','l V R','u , C','d Z /','E 2 9','S 0 1'].map(row=>{
   const [f,k,i]=row.split(' ')
   return '<div>'+f+' <kbd>'+k+'</kbd> '+f+"′ <kbd>"+i+'</kbd></div>'
 }).join('')
-window.onkeydown=e=>{
-  if(dialog.open||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='SELECT')return
+window.addEventListener('keydown',e=>{
+  if(dialog.open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
+  const keyCode=cubeKey(e)
+  if(![27,32,37,38,39,40,186,188,190,191].includes(keyCode)&&
+    !(keyCode>=48&&keyCode<=57)&&!(keyCode>=65&&keyCode<=90))return
+  e.preventDefault()
+  e.stopPropagation()
   if(e.repeat)return
-  if(e.code==='Space'){e.preventDefault();loadCase()}
-  else if(e.key==='Escape')loadCase(item,true)
-  else if(!done)scene.keydown(e)
-}
+  if(keyCode===32)loadCase()
+  else if(keyCode===27)loadCase(item,true)
+  else if(!done)scene.keydown({keyCode})
+},true)
 
 function diagram(name){
   const s=pictures[mode][name]
