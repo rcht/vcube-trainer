@@ -59,7 +59,7 @@ function loadCase(selected,retry=false){
   loading=false
   el('time').textContent='0.00'
   el('time').className=''
-  el('label').textContent=item?mode+' '+item.name:mode==='Cross'?'Cross + any pair':'F2L · Front-right pair'
+  el('label').textContent=item?mode+' '+item.name:mode==='Cross'?'Any cross + any pair':'F2L · Front-right pair'
   el('status').textContent='Turn to start · Space for next'
   showHint()
   renderHistory()
@@ -73,7 +73,7 @@ el('next').onclick=()=>loadCase()
 el('retry').onclick=()=>loadCase(item,true)
 el('color').onclick=()=>{
   yellowCross=!yellowCross
-  el('color').textContent=yellowCross?'Yellow cross ⇄':'White cross ⇄'
+  el('color').textContent=yellowCross?'Yellow down ⇄':'White down ⇄'
   loadCase()
 }
 el('hint').onclick=()=>{reveal=!reveal;showHint()}

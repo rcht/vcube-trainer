@@ -54,7 +54,8 @@ for(const rotation of ['','x','x2',"x'",'z',"z'"]){
  const s=state(parse("R U R' "+rotation))
  assert(complete(s,'Cross'))
  assert(!complete(s,'F2L'))
- assert(!complete(state(parse("D "+rotation)),'Cross'))
+ assert(complete(state(parse("D "+rotation)),'Cross'))
+ assert(!complete(state(parse("D U "+rotation)),'Cross'))
  assert(complete(state(parse("U "+rotation)),'OLL'))
 }
 for(let i=0;i<100;i++)assert(complete(state(scramble('F2L')),'Cross'))
@@ -102,3 +103,22 @@ for(const {alg} of [...OLL,...PLL]){
   }
 }
 console.log('Setup-only hints passed for all OLL and PLL cases')
+
+// Move each color to the bottom before disturbing three of its four slots.
+// The final U turn prevents an incidental cross on the opposite face.
+for(const face of ['','x','x2',"x'",'z',"z'"]){
+  for(const slot of ['','y','y2',"y'"]){
+    const prefix=face+' '+slot+" R U R' B U B' L U L' U"
+    const s=state(parse(prefix))
+    const valid=goals.map(({cross,pairs})=>{
+      const solved=i=>s[i]===s[stickers[i].center]
+      return cross.every(solved)?pairs.filter(p=>p.every(solved)).length:0
+    })
+    assert.deepEqual(valid,[0,0,0,1,0,0])
+    for(const view of ['','x','x2',"x'",'z',"z'"]){
+      assert(complete(state(parse(prefix+' '+view)),'Cross'))
+    }
+    assert(!complete(state(parse(prefix+" F U F' U")),'Cross'))
+  }
+}
+console.log('All six cross colors and four slots per color passed')

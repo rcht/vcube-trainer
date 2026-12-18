@@ -10,7 +10,7 @@ Choose a mode and use Controls for the keyboard map. For example, select OLL 27 
 
 - OLL stops with F2L intact and the last layer oriented. A random PLL underneath the setup leaves permutation practice for later.
 - PLL stops when all faces are solid, including final alignment.
-- Cross + 1 accepts any inserted pair with the selected cross solved. White and yellow histories are separate.
+- Cross + 1 accepts a cross of any color with any one of its four pairs correctly inserted. White down and Yellow down set the starting orientation and keep separate histories.
 - F2L starts with three slots solved. Restore the front-right pair while preserving the cross and other slots. The trigger generator samples setups unevenly.
 
 History stays in this browser for this origin. Case means appear after ten solves. The ao5 and ao12 columns drop one fastest and one slowest time in each window.

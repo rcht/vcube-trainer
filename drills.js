@@ -37,9 +37,12 @@ const goals = axes.map((_,face)=>{
 function complete(s,mode){
   const matches=i=>s[i]===s[stickers[i].center]
   if(mode==='PLL') return stickers.every((_,i)=>matches(i))
+  if(mode==='Cross'){
+    return goals.some(({cross,pairs})=>
+      cross.every(matches) && pairs.some(pair=>pair.every(matches)))
+  }
   const {cross,top,pairs}=goals[axes.findIndex((_,i)=>s[i*9+4]==='D')]
   if(!cross.every(matches)) return false
-  if(mode==='Cross') return pairs.some(pair=>pair.every(matches))
   if(!pairs.every(pair=>pair.every(matches))) return false
   return mode==='F2L'||top.every(i=>s[stickers[i].center]!=='U'||matches(i))
 }
