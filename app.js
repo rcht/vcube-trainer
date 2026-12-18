@@ -84,6 +84,11 @@ el('keys').innerHTML=['R I K','U J F','F H G','L D E','D S L','B W O','x T N','y
 }).join('')
 window.addEventListener('keydown',e=>{
   if(dialog.open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
+  if(e.key==="Enter"){
+    e.preventDefault()
+    if(!e.repeat)loadCase(item,true)
+    return
+  }
   const keyCode=cubeKey(e)
   if(![27,32,37,38,39,40,186,188,190,191].includes(keyCode)&&
     !(keyCode>=48&&keyCode<=57)&&!(keyCode>=65&&keyCode<=90))return

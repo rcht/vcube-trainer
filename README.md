@@ -6,7 +6,7 @@ GPLv3. The files in vendor are unmodified from [csTimer](https://github.com/cs0x
 
 ## Practice
 
-Choose a mode and use Controls for the keyboard map. For example, select OLL 27 and press **I J K J I J J K** to perform Sune. Space chooses another setup and Esc retries. Arrow keys move the camera. A whole-cube rotation before your first turn is untimed. The timer uses the input timestamp of the completing turn, so animation latency does not count.
+Choose a mode and use Controls for the keyboard map. For example, select OLL 27 and press **I J K J I J J K** to perform Sune. Space chooses another setup. Press Enter or Esc to retry. Arrow keys move the camera. A whole-cube rotation before your first turn is untimed. The timer uses the input timestamp of the completing turn, so animation latency does not count.
 
 - OLL stops with F2L intact and the last layer oriented. A random PLL underneath the setup leaves permutation practice for later.
 - PLL stops when all faces are solid, including final alignment.
