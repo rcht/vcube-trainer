@@ -69,3 +69,5 @@ th,td:first-child,#history p{font-size:13px;color:#768096}
   #algorithm{font-size:15px;height:42px}
   .actions{margin:6px 0 10px}
 }
+#algorithm{overflow:auto;align-items:safe center;max-width:min(740px,100%);overflow-wrap:anywhere}
+section{min-width:0}

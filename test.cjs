@@ -62,3 +62,27 @@ const data='const pictures = '+JSON.stringify(pictures,null,2)+'\n'
 if(process.argv.includes('--generate'))fs.writeFileSync('pictures.js',data)
 else assert.equal(fs.readFileSync('pictures.js','utf8'),data)
 console.log('78 cases, rotation checks and F2L setups passed')
+
+// Test the actual csTimer bindings, including alternate slice/rotation keys.
+const pressed=[]
+const keyboard=make({addMoves:batch=>pressed.push(...batch)}, {})
+const press=keyCode=>keyboard.keydownCallback(keyboard,{keyCode})
+for(const [code,expected] of [[72,'F'],[65,"y'"],[186,'y']]){
+  press(code)
+  assert.deepEqual(pressed.pop(),parse(expected)[0])
+}
+for(const code of [72,65,186,84,89,78,66,80,81,88,190,53,54,49,50,57,48,85,82,77,86,90,67,188,191,73,75,74,70,68,69,83,76,87,79,71]){
+  press(code)
+  const stack=[]
+  prependUndo(stack,pressed.at(-1))
+  assert.equal(state([pressed.at(-1),...parse(notation(stack))]),state([]),String(code))
+}
+for(const item of [...OLL,...PLL]){
+  const stack=solution(item.alg)
+  for(const move of pressed)prependUndo(stack,move)
+  assert.equal(state([...inverse(parse(item.alg)),...pressed,...parse(notation(stack))]),state([]),item.name)
+  const follow=solution(item.alg)
+  for(const move of parse(item.alg))prependUndo(follow,move)
+  assert.equal(notation(follow),'')
+}
+console.log('Keyboard bindings and live solutions passed')

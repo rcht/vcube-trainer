@@ -59,3 +59,32 @@ function scramble(mode,item){
     return [1,1,pick(['UD','RL','FB'][axis]),pick([1,-1,2])]
   })
 }
+
+// Store the remaining solution backwards. Each new input prepends its
+// inverse, merging adjacent turns of the same layer (R R -> R2).
+function prependUndo(stack,[first,last,face,power]){
+  let symbol=face
+  if(first===3){
+    face='DLBURF'['URFDLB'.indexOf(face)]
+    symbol=face
+    power=-power
+  }else if(first===2){
+    symbol={R:'M',L:'M',F:'S',B:'S',U:'E',D:'E'}[face]
+    if('RBU'.includes(face))power=-power
+  }else if(last===3){
+    symbol={R:'x',L:'x',U:'y',D:'y',F:'z',B:'z'}[face]
+    if('LDB'.includes(face))power=-power
+  }else if(last===2)symbol=face.toLowerCase()
+  const previous=stack.at(-1)
+  const count=previous?.[0]===symbol?stack.pop()[1]:0
+  const turns=(count-power+4)%4
+  if(turns)stack.push([symbol,turns])
+}
+function solution(alg){
+  const stack=[]
+  for(const move of inverse(parse(alg)))prependUndo(stack,move)
+  return stack
+}
+function notation(stack){
+  return stack.slice().reverse().map(([f,n])=>f+['','','2',"'"][n]).join(' ')
+}

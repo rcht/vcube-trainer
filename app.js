@@ -3,6 +3,7 @@ const dialog=document.querySelector('dialog')
 const modes={OLL,PLL,Cross:null,F2L:null}
 let mode='OLL', item, moves, started, done, reveal=false, loading=false
 let yellowCross=false
+let remaining=[]
 let records={}
 try { records=JSON.parse(localStorage.getItem('vcube-times-v1'))||{} } catch {}
 const session=()=>mode+(mode==='Cross'?Number(yellowCross):'')
@@ -17,6 +18,10 @@ function updateTime(){
 }
 scene.addMoveListener((move,phase,ts)=>{
   if(loading||done)return
+  if(phase===0&&item){
+    prependUndo(remaining,move)
+    if(reveal)showHint()
+  }
   if(phase===0&&!started&&move[1]!==3){
     started=ts
     el('status').textContent=''
@@ -26,6 +31,7 @@ scene.addMoveListener((move,phase,ts)=>{
   const ms=ts-started
   started=null
   done=true
+  showHint()
   el('time').textContent=format(ms)
   el('time').className='done'
   historyFor(item?.name).push(ms)
@@ -38,7 +44,7 @@ function showHint(){
   el('hint').hidden=!item
   el('color').hidden=mode!=='Cross'
   el('hint').textContent=reveal?'Hide algorithm':'Show algorithm'
-  el('algorithm').textContent=reveal&&item?item.alg:''
+  el('algorithm').textContent=reveal&&item&&!done?notation(remaining):''
 }
 function loadCase(selected,retry=false){
   loading=true
@@ -49,6 +55,7 @@ function loadCase(selected,retry=false){
     if(!retry)moves=scramble(mode,item)
     setup(moves,mode==='Cross'&&Number(yellowCross)===1)
   }while(!retry&&complete(scene.getTwisty().getFacelet(),mode))
+  remaining=item?solution(item.alg):[]
   loading=false
   el('time').textContent='0.00'
   el('time').className=''
